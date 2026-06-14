@@ -1,0 +1,25 @@
+<mat-card class="p-4 mt-3">
+    <mat-card-title>
+        <input
+        #fullname
+        [disabled]="!isineditmode"
+         type="text" class="form-control" [value]="passobj.fullname" >
+    </mat-card-title>
+    <mat-card-content>
+        <p>Checked In Date : {{passobj.checkInDate ? (passobj.checkInDate | date) : 'No Checked In'}}</p>
+        <p>Children : {{passobj.children ? passobj.children.length : 0}}</p>
+    </mat-card-content>
+    <mat-card-actions>
+        <button 
+        (click)="isineditmode = true"
+        *ngIf="!isineditmode"
+         mat-raised-button color="primary">Edit</button>
+        <button 
+        *ngIf="isineditmode"
+        (click)="onUpdate()"
+         mat-raised-button color="primary">Done</button>
+        <button 
+        (click)="onRemove()"
+        mat-raised-button color="warn">Remove</button>
+    </mat-card-actions>
+</mat-card>

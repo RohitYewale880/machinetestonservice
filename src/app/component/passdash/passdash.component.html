@@ -1,0 +1,27 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-1">
+            <app-passcount
+            [checkedincount]="checkedpass"
+            [totalcount]="passArr.length"
+            ></app-passcount>
+            <mat-card class="mt-4 mb-4">
+                <ul class="list-group" *ngIf="passArr.length >0;else nopass">
+                    <li class="list-group-item d-flex align-items-center" *ngFor="let pass of passArr; trackBy:trafun">
+                        <strong>{{pass.fullname}}</strong>
+                    </li>
+                </ul>
+                <ng-template #nopass>
+                    <p class="alert alert-info">
+                        no pass is added yet!!!
+                    </p>
+                </ng-template>
+            </mat-card>
+            <ng-container *ngFor="let pass of passArr; trackBy:trafun">
+                <app-passcard 
+                [passobj]="pass"
+                ></app-passcard>
+            </ng-container>
+        </div>
+    </div>
+</div>
